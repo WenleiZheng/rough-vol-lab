@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "roughvol"
+version = "0.1.0"
+description = "Rough volatility lab: rough Bergomi smile, roughness estimators and log-vol forecasting"
+requires-python = ">=3.10"
+dependencies = ["numpy>=2.0", "scipy>=1.11", "pandas>=2.2", "matplotlib>=3.9"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B905"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E702"]
+"scripts/run_analysis.py" = ["E702"]
